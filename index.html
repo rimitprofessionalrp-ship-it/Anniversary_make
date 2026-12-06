@@ -1,0 +1,841 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Anniversary, শাহাব বিনে রশীদ (মুমশুক)! 💖🎉</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #140814; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #e11d48, #a855f7); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(to bottom, #fb7185, #c084fc); }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: radial-gradient(circle at top right, #3b0a2a, #16091f 50%, #09040d 100%);
+            color: #fdf2f8;
+            min-height: 100vh;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .font-bangla-title { font-family: 'Mina', sans-serif; }
+
+        /* Premium Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.045);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(251, 113, 133, 0.18);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(255, 255, 255, 0.03);
+        }
+
+        /* Ambient Glow behind main card */
+        .ambient-glow {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.16) 0%, transparent 60%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Buttons & Interactions */
+        .btn-glow {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-glow::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(transparent, rgba(255,255,255,0.25), transparent);
+            transform: rotate(45deg);
+            transition: 0.6s;
+            opacity: 0;
+        }
+        .btn-glow:hover::after {
+            opacity: 1;
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+        .btn-glow:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 10px 30px rgba(244, 63, 94, 0.6);
+        }
+
+        /* Animations */
+        .floating { animation: float 4s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        .flip-card { perspective: 1000px; }
+        .flip-card-inner {
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { backface-visibility: hidden; }
+        .flip-card-back { transform: rotateY(180deg); }
+
+        .pulse-glow { animation: pulseGlow 3s infinite alternate; }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 10px rgba(244, 63, 94, 0.25); }
+            100% { box-shadow: 0 0 30px rgba(192, 132, 252, 0.55); }
+        }
+
+        /* Smooth Section Transitions */
+        .section-wrapper {
+            display: none;
+            opacity: 0;
+            transform: scale(0.95) translateY(15px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .section-wrapper.active-section {
+            display: block;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Gift Box Shake */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            15% { transform: translateX(-6px) rotate(-6deg); }
+            30% { transform: translateX(6px) rotate(6deg); }
+            45% { transform: translateX(-6px) rotate(-6deg); }
+            60% { transform: translateX(6px) rotate(6deg); }
+            75% { transform: translateX(-6px) rotate(-6deg); }
+        }
+        .shake-anim { animation: shake 0.6s ease-in-out; }
+
+        /* Candle Blow Fade */
+        .smoke-fade {
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0 !important;
+            transform: translateY(-40px) scale(0.3) !important;
+            filter: blur(8px);
+        }
+        .flame-flicker { animation: flicker 0.1s infinite alternate; }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-1deg); opacity: 1; }
+            100% { transform: translateX(-50%) scale(1.1) rotate(1deg); opacity: 0.8; }
+        }
+
+        /* Floating Background Particles */
+        .particle {
+            position: fixed;
+            bottom: -10%;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0;
+            filter: drop-shadow(0 0 8px rgba(251, 113, 133, 0.35));
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.75; }
+            90% { opacity: 0.75; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Welcome Screen */
+        #welcomeScreen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #881337, #16091f 65%, #09040d 100%);
+            z-index: 100;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        /* Typing cursor effect */
+        .type-cursor::after {
+            content: '|';
+            animation: blink 0.8s step-end infinite;
+            color: #fb7185;
+            text-shadow: 0 0 5px #fb7185;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Multi-song dropdown menu */
+        #songMenu {
+            display: none;
+            position: absolute;
+            top: 110%;
+            right: 0;
+            background: rgba(15, 5, 20, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 113, 133, 0.4);
+            border-radius: 12px;
+            overflow: hidden;
+            width: max-content;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+        }
+        #songMenu.active { display: block; }
+        .song-option {
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .song-option:hover { background: rgba(244, 63, 94, 0.3); }
+        .song-option.active-song { background: rgba(168, 85, 247, 0.45); font-weight: bold; }
+        .song-option:last-child { border-bottom: none; }
+    </style>
+</head>
+<body class="p-3 md:p-8 flex flex-col items-center justify-center min-h-screen relative">
+
+    <!-- Welcome / Preloader Screen -->
+    <div id="welcomeScreen">
+        <div class="text-center relative z-10 glass-card p-8 md:p-12 rounded-[2.5rem] border border-rose-500/40 max-w-md w-[90%] mx-auto shadow-[0_0_50px_rgba(244,63,94,0.2)]">
+            <div class="text-7xl md:text-8xl mb-5 animate-bounce drop-shadow-2xl">💑💖</div>
+            <div class="inline-block bg-rose-900/50 border border-rose-400/40 text-rose-200 text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+                ৯ই ডিসেম্বর, ২০২৬ ✨
+            </div>
+            <h1 class="font-bangla-title text-3xl md:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-pink-200 to-purple-300 mb-3 font-bold">
+                Happy Anniversary
+            </h1>
+            <p class="text-rose-100/90 text-sm md:text-base mb-8 font-medium leading-relaxed">
+                শাহাব বিনে রশীদ (মুমশুক)-এর জন্য ভালোবাসার একটি বিশেষ ডিজিটাল উপহার...
+            </p>
+            <button onclick="startJourney()" class="btn-glow w-full py-4 bg-gradient-to-r from-rose-500 to-purple-600 hover:from-rose-400 hover:to-purple-500 rounded-full font-bold text-lg text-white shadow-xl flex items-center justify-center gap-3">
+                <span>ভালোবাসার গল্প শুরু করুন</span> <i class="fa-solid fa-heart"></i>
+            </button>
+        </div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(244,63,94,0.18)_0%,transparent_60%)] pointer-events-none"></div>
+    </div>
+
+    <!-- Floating Background Particles -->
+    <div id="particles-container"></div>
+
+    <!-- Ambient Glowing Backgrounds -->
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-rose-600/20 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[30rem] h-[30rem] bg-purple-600/20 rounded-full blur-[150px] pointer-events-none z-0"></div>
+
+    <!-- Audio Player Toggle -->
+    <div class="fixed top-4 right-4 z-50 hidden" id="audioControl">
+        <div class="relative">
+            <button id="audioBtn" onclick="toggleAudio(event)" class="bg-black/60 hover:bg-black/80 border border-white/10 px-4 py-2.5 rounded-full backdrop-blur-xl text-rose-300 text-sm flex items-center gap-2 transition-all shadow-[0_4px_15px_rgba(0,0,0,0.5)] hover:border-rose-500/50">
+                <i class="fa-solid fa-music animate-spin" id="musicIcon" style="animation-duration: 4s;"></i>
+                <span id="audioText" class="font-semibold hidden md:inline">মিউজিক অন</span>
+                <i class="fa-solid fa-chevron-down ml-2 text-xs opacity-70" onclick="toggleSongMenu(event)"></i>
+            </button>
+            <!-- Dropdown for Songs -->
+            <div id="songMenu">
+                <div class="song-option active-song" onclick="changeSong(0, this)">🎹 রোমান্টিক পিয়ানো</div>
+                <div class="song-option" onclick="changeSong(1, this)">🎸 সফ্ট ইন্সট্রুমেন্টাল</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div id="mainContainer" class="w-full max-w-3xl glass-card rounded-[2.5rem] p-6 md:p-12 relative z-10 my-8 hidden opacity-0 transition-opacity duration-1000">
+        <div class="ambient-glow"></div>
+
+        <!-- HEADER TRACKER -->
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-8 border-b border-white/10 pb-6 relative z-10">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl md:text-4xl floating" style="animation-duration: 3s;">💍</span>
+                <span class="font-bangla-title font-bold bg-clip-text text-transparent bg-gradient-to-r from-rose-300 to-purple-300 tracking-wider text-lg md:text-2xl drop-shadow-md">আমাদের ভালোবাসার মঞ্চ</span>
+            </div>
+            <div class="text-xs md:text-sm bg-gradient-to-r from-rose-900/60 to-purple-900/60 px-5 py-2 rounded-full border border-rose-400/30 text-rose-100 font-bold shadow-inner flex items-center gap-2">
+                <span>৯ই ডিসেম্বর, ২০২৬</span> ✨
+            </div>
+        </div>
+
+        <!-- ================= CHAPTER 1: WELCOME & LOVE APPRECIATION ================= -->
+        <section id="chapter1" class="section-wrapper active-section text-center relative z-10">
+            <div class="floating inline-block text-7xl md:text-8xl mb-6 drop-shadow-2xl">🌹💑</div>
+            <h1 class="font-bangla-title text-3xl md:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-pink-200 to-purple-300 mb-4 drop-shadow-lg font-bold leading-snug">
+                Happy Anniversary, শাহাব বিনে রশীদ (মুমশুক)! 💖
+            </h1>
+            <p class="text-rose-200 text-lg md:text-2xl font-semibold mb-6">
+                ভালোবাসা ও সুন্দর স্মৃতির এক অনন্য বার্তা ✨
+            </p>
+
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-rose-900/40 text-rose-100 px-6 py-2.5 rounded-full text-sm md:text-base mb-8 border border-rose-500/40 shadow-[0_0_15px_rgba(244,63,94,0.2)]">
+                <span>❤️ আমার প্রিয় জীবনসঙ্গী:</span>
+                <span class="font-bold text-yellow-300 drop-shadow-md">মুমশুক (আমার পৃথিবী)</span>
+            </div>
+
+            <div class="bg-black/30 rounded-3xl p-6 md:p-8 mb-8 text-left border border-white/5 shadow-inner space-y-4 hover:bg-black/40 transition duration-300 group backdrop-blur-md">
+                <p class="text-yellow-400 font-bold flex items-center gap-2 text-lg md:text-xl">
+                    <i class="fa-solid fa-quote-left animate-pulse"></i> একনজরে আমাদের পথচলা
+                </p>
+                <!-- Texts to be typed out -->
+                <p id="storyText1" class="text-base md:text-lg text-gray-200 leading-relaxed min-h-[50px]" data-text="আমার জীবনের প্রতিটি দিনকে সুন্দর আর ভালোবাসায় ভরিয়ে তোলার মানুষটা তুমি! শুধু একজন জীবনসঙ্গী নও, তুমি আমার সবচেয়ে কাছের বন্ধু, আমার শক্তি আর আমার শান্তির ঠিকানা।"></p>
+                <p id="storyText2" class="text-base md:text-lg text-gray-200 leading-relaxed min-h-[50px]" data-text="তোমার সাথে কাটানো প্রতিটি মুহূর্ত আমার জীবনের সবচেয়ে দামি স্মৃতি। ৯ই ডিসেম্বর, ২০২৬—আমাদের এই বিশেষ দিনে তোমার জন্য রইল আমার হৃদয়ের গভীরতম ভালোবাসা..."></p>
+            </div>
+
+            <!-- Romantic Quotes Section -->
+            <div class="mb-8 text-left bg-gradient-to-r from-purple-900/40 via-rose-900/40 to-pink-900/40 p-6 md:p-8 rounded-3xl border border-rose-500/30 backdrop-blur-md shadow-lg">
+                <h3 class="text-xl md:text-2xl font-bold font-bangla-title text-rose-300 mb-4 flex items-center gap-2">
+                    <span>💞</span> আমাদের ভালোবাসার চিরন্তন কথা:
+                </h3>
+                <div class="space-y-4">
+                    <div onclick="playClickSFX()" class="p-4 rounded-2xl bg-black/30 border border-rose-400/20 hover:border-rose-400/50 transition-all cursor-pointer group">
+                        <p class="text-lg md:text-xl font-bold text-yellow-300 group-hover:scale-[1.01] transition-transform">
+                            "হাজারো ব্যস্ততার মাঝেও তোমার একটি হাসিই আমার সারাদিনের ক্লান্তি দূর করে দেয়।"
+                        </p>
+                        <p class="text-xs text-gray-400 mt-1">— ভালোবাসার ছোট্ট অনুভূতি</p>
+                    </div>
+                    <div onclick="playClickSFX()" class="p-4 rounded-2xl bg-black/30 border border-purple-400/20 hover:border-purple-400/50 transition-all cursor-pointer group">
+                        <p class="text-lg md:text-xl font-bold text-rose-200 group-hover:scale-[1.01] transition-transform">
+                            "হাতটা যেভাবে ধরেছি, জীবনের শেষ দিন পর্যন্ত ঠিক সেভাবেই পাশে থাকতে চাই।"
+                        </p>
+                        <p class="text-xs text-gray-400 mt-1">— আমাদের চিরন্তন প্রতিশ্রুতি</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partner Value Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                <div class="bg-gradient-to-br from-rose-900/30 to-pink-900/30 p-6 rounded-3xl border border-rose-500/30 hover:border-rose-400 hover:shadow-[0_0_25px_rgba(244,63,94,0.3)] transition-all cursor-default group backdrop-blur-md">
+                    <div class="text-4xl mb-3 group-hover:scale-125 group-hover:rotate-6 transition duration-500 drop-shadow-lg">🌹</div>
+                    <div class="font-bold text-rose-300 mb-2 text-lg md:text-xl">অফুরন্ত ভালোবাসা</div>
+                    <div class="text-sm md:text-base text-gray-300">যত্ন, সম্মান আর অকৃত্রিম ভালোবাসায় তুমি আমার প্রতিটি দিনকে অসাধারণ করে তোলো!</div>
+                </div>
+                <div class="bg-gradient-to-br from-purple-900/30 to-fuchsia-900/30 p-6 rounded-3xl border border-purple-500/30 hover:border-purple-400 hover:shadow-[0_0_25px_rgba(168,85,247,0.3)] transition-all cursor-default group backdrop-blur-md">
+                    <div class="text-4xl mb-3 group-hover:scale-125 group-hover:-rotate-6 transition duration-500 drop-shadow-lg">✨</div>
+                    <div class="font-bold text-purple-300 mb-2 text-lg md:text-xl">সেরা জীবনসঙ্গী</div>
+                    <div class="text-sm md:text-base text-gray-300">সুখে-দুঃখে, হাসি-কান্নায় সবসময় পাশে থেকে আমাকে আগলে রাখার সবচেয়ে কাছের মানুষ তুমি!</div>
+                </div>
+            </div>
+
+            <button onclick="goToChapter(2)" class="btn-glow w-full py-4 md:py-5 bg-gradient-to-r from-rose-500 to-purple-600 hover:from-rose-400 hover:to-purple-500 rounded-2xl font-bold text-lg md:text-xl tracking-wide flex items-center justify-center gap-3 text-white shadow-lg">
+                <span>অনুভবের পাতা খুলুন</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </section>
+
+
+        <!-- ================= CHAPTER 2: MEMORIES & FEELINGS ================= -->
+        <section id="chapter2" class="section-wrapper text-center relative z-10">
+            <div class="text-6xl mb-4 floating" style="animation-duration: 2.5s;">💞</div>
+            <h2 class="font-bangla-title text-3xl md:text-5xl text-rose-300 mb-4 drop-shadow-md font-bold">
+                আমাদের স্মৃতি ও অনুভূতির কথা 🌹
+            </h2>
+            <p class="text-base md:text-lg text-gray-300 mb-10 font-medium">
+                কার্ডগুলোতে ক্লিক করুন, তোমার জন্য জমানো ভালোবাসার কথাগুলো ফুটে উঠবে!
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <!-- Secret Card 1 -->
+                <div class="flip-card h-72 md:h-64 cursor-pointer" onclick="handleFlip(this)">
+                    <div class="flip-card-inner relative w-full h-full text-center rounded-3xl shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
+                        <div class="flip-card-front absolute w-full h-full bg-rose-900/50 border border-rose-400/50 rounded-3xl p-6 flex flex-col items-center justify-center pulse-glow backdrop-blur-md">
+                            <span class="text-5xl mb-4 drop-shadow-lg">💖</span>
+                            <span class="font-bold text-rose-200 text-xl">অনুভূতি #১</span>
+                            <span class="text-xs md:text-sm text-rose-300 mt-4 font-semibold tracking-widest uppercase bg-black/20 px-3 py-1 rounded-full">ফ্লিপ করতে ট্যাপ করুন</span>
+                        </div>
+                        <div class="flip-card-back absolute w-full h-full bg-gradient-to-br from-rose-700 to-pink-900 border border-rose-400/60 rounded-3xl p-6 flex flex-col items-center justify-center shadow-inner">
+                            <div class="secret-text text-base md:text-lg font-medium leading-relaxed text-rose-50" data-text='"তুমি পাশে থাকলে পৃথিবীর সব কঠিন সময়ও খুব সহজ মনে হয়—তুমিই আমার সবচেয়ে বড় ভরসা।"'></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secret Card 2 -->
+                <div class="flip-card h-72 md:h-64 cursor-pointer" onclick="handleFlip(this)">
+                    <div class="flip-card-inner relative w-full h-full text-center rounded-3xl shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
+                        <div class="flip-card-front absolute w-full h-full bg-purple-900/50 border border-purple-400/50 rounded-3xl p-6 flex flex-col items-center justify-center pulse-glow backdrop-blur-md" style="animation-delay: 0.5s;">
+                            <span class="text-5xl mb-4 drop-shadow-lg">🌹</span>
+                            <span class="font-bold text-purple-200 text-xl">অনুভূতি #২</span>
+                            <span class="text-xs md:text-sm text-purple-300 mt-4 font-semibold tracking-widest uppercase bg-black/20 px-3 py-1 rounded-full">ফ্লিপ করতে ট্যাপ করুন</span>
+                        </div>
+                        <div class="flip-card-back absolute w-full h-full bg-gradient-to-br from-purple-700 to-fuchsia-900 border border-purple-400/60 rounded-3xl p-6 flex flex-col items-center justify-center shadow-inner">
+                            <div class="secret-text text-base md:text-lg font-medium leading-relaxed text-purple-50" data-text='"তোমার সাথে কাটানো প্রতিটি হাসি, প্রতিটি গল্প আর প্রতিটি সুন্দর মুহূর্ত আমার জীবনের সেরা উপহার।"'></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secret Card 3 -->
+                <div class="flip-card h-72 md:h-64 cursor-pointer" onclick="handleFlip(this)">
+                    <div class="flip-card-inner relative w-full h-full text-center rounded-3xl shadow-[0_15px_35px_rgba(0,0,0,0.4)]">
+                        <div class="flip-card-front absolute w-full h-full bg-fuchsia-900/50 border border-fuchsia-400/50 rounded-3xl p-6 flex flex-col items-center justify-center pulse-glow backdrop-blur-md" style="animation-delay: 1s;">
+                            <span class="text-5xl mb-4 drop-shadow-lg">💍</span>
+                            <span class="font-bold text-fuchsia-200 text-xl">অনুভূতি #৩</span>
+                            <span class="text-xs md:text-sm text-fuchsia-300 mt-4 font-semibold tracking-widest uppercase bg-black/20 px-3 py-1 rounded-full">ফ্লিপ করতে ট্যাপ করুন</span>
+                        </div>
+                        <div class="flip-card-back absolute w-full h-full bg-gradient-to-br from-fuchsia-700 to-rose-900 border border-fuchsia-400/60 rounded-3xl p-6 flex flex-col items-center justify-center shadow-inner">
+                            <div class="secret-text text-base md:text-lg font-medium leading-relaxed text-fuchsia-50" data-text='"প্রতিটি নতুন বছর যেন আমাদের ভালোবাসাকে আরও গভীর আর আরও সুন্দর করে তোলে—এই আমার প্রার্থনা।"'></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Love Poll -->
+            <div class="bg-black/30 p-6 md:p-8 rounded-3xl border border-white/10 mb-10 shadow-inner backdrop-blur-md">
+                <p class="text-yellow-300 font-bold mb-5 text-lg md:text-xl">❓ ছোট্ট প্রশ্ন: আমাদের সম্পর্কের সবচেয়ে সুন্দর দিক কোনটি?</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="pollResult('care', this)" class="poll-btn bg-rose-600/30 hover:bg-rose-500/80 border border-rose-500/50 text-sm md:text-base px-6 py-4 rounded-2xl transition-all font-semibold shadow-lg">১. অগাধ ভালোবাসা ও যত্ন 💖</button>
+                    <button onclick="pollResult('bond', this)" class="poll-btn bg-purple-600/30 hover:bg-purple-500/80 border border-purple-500/50 text-sm md:text-base px-6 py-4 rounded-2xl transition-all font-semibold shadow-lg">২. সবসময় পাশে থাকার বন্ধুত্ব 🤝</button>
+                </div>
+                <p id="pollResponse" class="text-base md:text-lg text-rose-300 mt-5 hidden font-bold animate-bounce bg-black/40 py-2 px-4 rounded-xl inline-block"></p>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="goToChapter(1)" class="w-1/3 py-4 bg-gray-700/40 hover:bg-gray-600/60 border border-gray-500/30 rounded-2xl font-bold text-sm md:text-base transition-all text-gray-200">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> পিছনে
+                </button>
+                <button onclick="goToChapter(3)" class="btn-glow w-2/3 py-4 bg-gradient-to-r from-rose-500 to-purple-600 rounded-2xl font-bold text-base md:text-xl flex items-center justify-center gap-2 text-white shadow-lg">
+                    <span>উদযাপনের মঞ্চ 🎂</span>
+                    <i class="fa-solid fa-cake-candles"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ================= CHAPTER 3: CELEBRATION & CAKE ================= -->
+        <section id="chapter3" class="section-wrapper text-center relative z-10">
+            <h2 class="font-bangla-title text-3xl md:text-5xl text-yellow-300 mb-4 drop-shadow-[0_0_15px_rgba(253,224,71,0.4)] font-bold">
+                Happy Anniversary, মুমশুক! 🎂💖
+            </h2>
+            <p class="text-gray-200 text-lg md:text-xl mb-10 font-medium">৯ই ডিসেম্বর, ২০২৬—আমাদের এই বিশেষ দিনে কেকের মোমবাতি নিভিয়ে উদ্‌যাপন করো!</p>
+
+            <!-- Cake Container -->
+            <div class="relative my-12 inline-block">
+                <div id="candleFlame" class="absolute top-[-35px] left-1/2 transform -translate-x-1/2 text-5xl text-yellow-400 drop-shadow-[0_0_25px_rgba(250,204,21,1)] z-10 flame-flicker">🔥</div>
+                <div id="cakeEmoji" onclick="blowCandle()" class="text-8xl md:text-[9rem] transition transform duration-500 hover:scale-110 cursor-pointer drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)]">🎂</div>
+            </div>
+
+            <div class="flex flex-col gap-4 max-w-sm mx-auto mb-10">
+                <button onclick="blowCandle()" id="blowBtn" class="py-4 px-6 bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-black font-bold text-lg md:text-xl rounded-2xl transition-all flex items-center justify-center gap-3 shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:shadow-[0_0_35px_rgba(245,158,11,0.7)] hover:-translate-y-1">
+                    <i class="fa-solid fa-wind text-2xl"></i> ফু দিয়ে মোমবাতি নেভাও!
+                </button>
+
+                <button onclick="triggerConfettiWithSFX()" class="py-4 px-6 bg-rose-600/20 border border-rose-400/50 hover:bg-rose-500/40 text-rose-100 font-bold text-lg rounded-2xl transition-all flex items-center justify-center gap-3 shadow-lg">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> পার্টি কনফেটি ফেটাও 🎉
+                </button>
+            </div>
+
+            <div class="p-6 bg-black/40 rounded-3xl border border-white/10 mb-10 backdrop-blur-md min-h-[80px] flex items-center justify-center shadow-inner">
+                <p id="wishText" class="text-rose-200 font-semibold text-lg md:text-xl transition-all duration-500">
+                    উপরের বাটনগুলোতে ক্লিক করে উদযাপন উপভোগ করো! ✨
+                </p>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="goToChapter(2)" class="w-1/3 py-4 bg-gray-700/40 hover:bg-gray-600/60 border border-gray-500/30 rounded-2xl font-bold text-sm md:text-base transition-all text-gray-200">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> পিছনে
+                </button>
+                <button onclick="goToChapter(4)" class="btn-glow w-2/3 py-4 bg-gradient-to-r from-purple-600 to-rose-600 rounded-2xl font-bold text-base md:text-xl flex items-center justify-center gap-2 text-white">
+                    <span>ভালোবাসার চিঠি 💌</span>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ================= CHAPTER 4: THE GRAND LOVE LETTER ================= -->
+        <section id="chapter4" class="section-wrapper text-left relative z-10">
+            <div class="text-center mb-10">
+                <span class="text-7xl floating inline-block mb-4 drop-shadow-2xl">💌</span>
+                <h2 class="font-bangla-title text-3xl md:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-rose-300 to-purple-300 mt-2 font-bold">
+                    প্রিয় শাহাব বিনে রশীদ (মুমশুক)...
+                </h2>
+                <p class="text-base text-gray-300 mt-3 font-medium tracking-wide">হৃদয়ের গভীর থেকে লেখা এক বিশেষ ভালোবাসার চিঠি</p>
+            </div>
+
+            <!-- Virtual Gift Unboxing Trigger -->
+            <div id="giftBoxContainer" class="text-center my-12 bg-black/40 p-10 rounded-[2.5rem] border border-rose-500/40 shadow-[0_0_40px_rgba(244,63,94,0.2)] backdrop-blur-xl relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-rose-500/10 to-purple-500/10 z-0"></div>
+                <div class="relative z-10">
+                    <p class="text-lg md:text-xl text-yellow-300 mb-8 font-bold tracking-wide">🎁 তোমার জন্য এক গুচ্ছ ভালোবাসা ও দোয়ার বার্তা!</p>
+                    <button onclick="openVirtualGift()" id="giftBtn" class="py-5 px-10 bg-gradient-to-r from-rose-500 to-purple-600 hover:from-rose-400 hover:to-purple-500 text-white font-bold text-xl rounded-full shadow-[0_0_30px_rgba(244,63,94,0.6)] transition-all transform hover:scale-105 animate-pulse flex items-center justify-center gap-3 mx-auto">
+                        <span>চিঠিটি পড়তে ট্যাপ করো</span> <i class="fa-solid fa-envelope-open-text"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hidden Sweet Letter with Slower True Typing Effect -->
+            <div id="letterContent" class="hidden bg-black/50 rounded-[2.5rem] p-8 md:p-10 border border-rose-500/40 shadow-[0_0_50px_rgba(244,63,94,0.15)] text-rose-50 text-lg md:text-xl leading-relaxed mb-12 relative overflow-hidden backdrop-blur-2xl">
+                <div class="absolute top-0 right-0 p-6 opacity-10 text-7xl pointer-events-none transform rotate-12">🌹</div>
+                <div class="absolute bottom-0 left-0 p-6 opacity-10 text-7xl pointer-events-none transform -rotate-12">✨</div>
+
+                <div id="typewriterText" class="min-h-[300px] z-10 relative font-medium space-y-4 text-gray-100"></div>
+            </div>
+
+            <div class="text-center space-y-6">
+                <button onclick="triggerConfettiWithSFX()" class="btn-glow py-4 px-12 bg-gradient-to-r from-rose-500 via-pink-500 to-purple-500 rounded-full font-bold text-lg md:text-xl text-white shadow-[0_0_20px_rgba(244,63,94,0.5)]">
+                    আবার আনন্দ উদ্‌যাপন করো! 🎉
+                </button>
+                <div>
+                    <button onclick="goToChapter(1)" class="text-base text-gray-400 underline hover:text-rose-300 transition-colors mt-6 font-medium">
+                        প্রথম থেকে আবার দেখো 🔄
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer: Golden Signature -->
+        <div class="text-center mt-16 mb-4 relative z-10">
+            <span class="font-bangla-title text-lg md:text-2xl bg-gradient-to-r from-yellow-300 via-rose-300 to-yellow-200 bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(253,224,71,0.5)] font-bold tracking-wide">
+                Created by Your Partner Farjana Jahan Trisha 💖
+            </span>
+        </div>
+
+    </div>
+
+    <!-- Hidden Background Audio Source -->
+    <audio id="bgMusic" loop preload="auto">
+        <source id="audioSource" src="https://cdn.pixabay.com/download/audio/2021/11/25/audio_91b32e02f9.mp3?filename=sweet-piano.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- External Sound Effects -->
+    <audio id="applauseSFX" preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_a23b3f2081.mp3?filename=applause-cheering-1-18239.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SCRIPT FOR INTERACTION & SFX -->
+    <script>
+        // === AUDIO CONTEXT FOR PROCEDURAL REAL-TIME SFX ===
+        let audioCtx = null;
+
+        function initAudioCtx() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Soft Click Sound Effect
+        function playClickSFX() {
+            try {
+                initAudioCtx();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch(e){}
+        }
+
+        // Unbox / Flip Sound Effect
+        function playUnboxSFX() {
+            try {
+                initAudioCtx();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.25);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            } catch(e){}
+        }
+
+        // Applause Sound Function
+        function playApplauseSFX() {
+            const sfx = document.getElementById('applauseSFX');
+            if (sfx) {
+                sfx.currentTime = 0;
+                sfx.volume = 0.6;
+                sfx.play().catch(e => console.log('SFX Play blocked'));
+            }
+        }
+
+        // === AUDIO & MULTI-SONG LOGIC ===
+        let audioPlaying = false;
+        const bgMusic = document.getElementById('bgMusic');
+        const audioSource = document.getElementById('audioSource');
+
+        const songs = [
+            "https://cdn.pixabay.com/download/audio/2021/11/25/audio_91b32e02f9.mp3?filename=sweet-piano.mp3",
+            "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=soft-ambient.mp3"
+        ];
+
+        function toggleSongMenu(e) {
+            e.stopPropagation();
+            playClickSFX();
+            document.getElementById('songMenu').classList.toggle('active');
+        }
+
+        document.addEventListener('click', () => {
+            const menu = document.getElementById('songMenu');
+            if (menu) menu.classList.remove('active');
+        });
+
+        function changeSong(index, el) {
+            playClickSFX();
+            document.querySelectorAll('.song-option').forEach(op => op.classList.remove('active-song'));
+            el.classList.add('active-song');
+
+            const wasPlaying = !bgMusic.paused;
+            audioSource.src = songs[index];
+            bgMusic.load();
+            if (wasPlaying) {
+                bgMusic.play().catch(() => {});
+            }
+        }
+
+        function toggleAudio(e, forcePlay = false) {
+            if (e) e.stopPropagation();
+            playClickSFX();
+            const audioText = document.getElementById('audioText');
+            const musicIcon = document.getElementById('musicIcon');
+
+            if (!audioPlaying || forcePlay) {
+                bgMusic.volume = 0.3;
+                bgMusic.play().then(() => {
+                    audioPlaying = true;
+                    audioText.innerText = "মিউজিক অফ";
+                    musicIcon.classList.add('animate-spin');
+                }).catch(err => {
+                    console.log('Audio blocked by browser, user needs to click.');
+                });
+            } else {
+                bgMusic.pause();
+                audioPlaying = false;
+                audioText.innerText = "মিউজিক অন";
+                musicIcon.classList.remove('animate-spin');
+            }
+        }
+
+        // === TYPEWRITER UTILITY ===
+        function typeWriterEffect(element, text, speed = 40, callback = null) {
+            if (element._typeTimer) clearTimeout(element._typeTimer);
+            element.innerHTML = '';
+            element.classList.add('type-cursor');
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    const char = text.charAt(i);
+                    element.innerHTML += char === '\n' ? '<br>' : char;
+                    i++;
+                    element._typeTimer = setTimeout(type, speed);
+                } else {
+                    element.classList.remove('type-cursor');
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+
+        // === JOURNEY & CHAPTERS ===
+        let chapter1Typed = false;
+        let particleInterval = null;
+        let candleBlown = false;
+
+        function startJourney() {
+            playUnboxSFX();
+            const welcome = document.getElementById('welcomeScreen');
+            const main = document.getElementById('mainContainer');
+            const audioControl = document.getElementById('audioControl');
+
+            welcome.style.opacity = '0';
+            welcome.style.transform = 'scale(1.1)';
+
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                main.classList.remove('hidden');
+                audioControl.classList.remove('hidden');
+
+                setTimeout(() => {
+                    main.style.opacity = '1';
+                    if (!chapter1Typed) {
+                        chapter1Typed = true;
+                        setTimeout(typeChapter1, 500);
+                    }
+                }, 100);
+
+                toggleAudio(null, true);
+                generateParticles();
+            }, 1200);
+        }
+
+        function typeChapter1() {
+            const p1 = document.getElementById('storyText1');
+            const p2 = document.getElementById('storyText2');
+
+            typeWriterEffect(p1, p1.getAttribute('data-text'), 35, () => {
+                setTimeout(() => {
+                    typeWriterEffect(p2, p2.getAttribute('data-text'), 35);
+                }, 300);
+            });
+        }
+
+        function goToChapter(chapterNum) {
+            playClickSFX();
+            for (let i = 1; i <= 4; i++) {
+                const section = document.getElementById(`chapter${i}`);
+                if (section) {
+                    section.classList.remove('active-section');
+                    setTimeout(() => {
+                        if (!section.classList.contains('active-section')) {
+                            section.style.display = 'none';
+                        }
+                    }, 500);
+                }
+            }
+
+            setTimeout(() => {
+                const targetSection = document.getElementById(`chapter${chapterNum}`);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                    void targetSection.offsetWidth;
+                    targetSection.classList.add('active-section');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }, 550);
+
+            if (chapterNum === 3) {
+                setTimeout(triggerConfettiWithSFX, 800);
+            }
+        }
+
+        // === CARD FLIP TYPING ===
+        function handleFlip(cardElement) {
+            playUnboxSFX();
+            if (!cardElement.classList.contains('flipped')) {
+                cardElement.classList.add('flipped');
+                const textDiv = cardElement.querySelector('.secret-text');
+                const textToType = textDiv.getAttribute('data-text');
+
+                if (textDiv.innerHTML === '') {
+                    setTimeout(() => {
+                        typeWriterEffect(textDiv, textToType, 45);
+                    }, 400);
+                }
+            } else {
+                cardElement.classList.remove('flipped');
+            }
+        }
+
+        function pollResult(choice, btnElement) {
+            playClickSFX();
+            const res = document.getElementById('pollResponse');
+
+            document.querySelectorAll('.poll-btn').forEach(btn => {
+                btn.classList.remove('bg-rose-600/80', 'bg-purple-600/80', 'border-rose-500', 'border-purple-500');
+                btn.classList.add('opacity-40');
+            });
+            btnElement.classList.remove('opacity-40');
+            btnElement.classList.add(choice === 'care' ? 'bg-rose-600/80' : 'bg-purple-600/80');
+            btnElement.classList.add(choice === 'care' ? 'border-rose-500' : 'border-purple-500');
+
+            res.classList.remove('hidden');
+            res.innerHTML = "একদম সত্যি! তোমার সাথে প্রতিটি মুহূর্তই আমার কাছে সবচেয়ে প্রিয়! 💖";
+        }
+
+        function blowCandle() {
+            if (candleBlown) return;
+            candleBlown = true;
+            playApplauseSFX();
+
+            const flame = document.getElementById('candleFlame');
+            const wishText = document.getElementById('wishText');
+            const blowBtn = document.getElementById('blowBtn');
+
+            flame.style.animation = 'none';
+            flame.classList.remove('flame-flicker');
+            flame.classList.add('smoke-fade');
+
+            typeWriterEffect(wishText, "✨ 💖 Happy Anniversary, আমার প্রিয় মুমশুক! আল্লাহ আমাদের বন্ধনকে চিরস্থায়ী ও সুখময় করুন! 💖 ✨", 40);
+            wishText.classList.add('text-yellow-300', 'scale-105');
+
+            blowBtn.classList.add('opacity-50', 'pointer-events-none', 'grayscale');
+            blowBtn.innerHTML = '<i class="fa-solid fa-check"></i> মোমবাতি নিভে গেছে!';
+
+            setTimeout(triggerConfetti, 300);
+            setTimeout(triggerConfetti, 1000);
+            setTimeout(triggerConfetti, 1800);
+        }
+
+        // === ANNIVERSARY LOVE LETTER TEXT ===
+        const rawLetterText = `আজকের এই বিশেষ দিনে—৯ই ডিসেম্বর, ২০২৬—আমার জীবনের সবচেয়ে প্রিয় মানুষটিকে জানাই হৃদয়ের গভীর থেকে শুভেচ্ছা। 🫶🏻\n\nHappy Anniversary, শাহাব বিনে রশীদ (মুমশুক)! 💖\n\nতুমি শুধু আমার জীবনসঙ্গী নও, তুমি আমার জীবনের সবচেয়ে সুন্দর আশীর্বাদ। তোমার ভালোবাসা, যত্ন আর পাশে থাকার আশ্বাস আমাকে প্রতিদিন নতুন করে বাঁচতে শেখায়।\n\nএকসাথে কাটানো প্রতিটি দিন, প্রতিটি হাসি আর প্রতিটি ছোট্ট স্মৃতি আমার হৃদয়ে চিরকাল অম্লান হয়ে থাকবে। তোমার হাত ধরে জীবনের বাকি পথটুকুও ঠিক এভাবেই হেঁটে যেতে চাই।\n\nআল্লাহ আমাদের দুজনকে সুস্থতা, সুখ-শান্তি আর আজীবন একসাথে থাকার তৌফিক দান করুন। আমাদের ভালোবাসা যেন সময়ের সাথে সাথে আরও গভীর আর আরও সুন্দর হয়ে ওঠে।\n\nঅফুরন্ত ভালোবাসা ও দোয়া রইল, প্রিয় মুমশুক। ❤️\n— তোমার ফারজানা জাহান তৃষা`;
+
+        function openVirtualGift() {
+            playUnboxSFX();
+            const container = document.getElementById('giftBoxContainer');
+            const btn = document.getElementById('giftBtn');
+
+            btn.classList.remove('animate-pulse');
+            container.classList.add('shake-anim');
+
+            setTimeout(() => {
+                triggerConfettiWithSFX();
+                container.style.display = 'none';
+
+                const letterBox = document.getElementById('letterContent');
+                letterBox.classList.remove('hidden');
+
+                const typeContainer = document.getElementById('typewriterText');
+                typeWriterEffect(typeContainer, rawLetterText, 50, () => {
+                    setTimeout(triggerConfettiWithSFX, 500);
+                });
+            }, 600);
+        }
+
+        function triggerConfettiWithSFX() {
+            playUnboxSFX();
+            triggerConfetti();
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti !== 'function') return;
+            const duration = 2500;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 6,
+                    angle: 60,
+                    spread: 60,
+                    origin: { x: 0 },
+                    colors: ['#fb7185', '#f43f5e', '#a855f7', '#eab308', '#ec4899']
+                });
+                confetti({
+                    particleCount: 6,
+                    angle: 120,
+                    spread: 60,
+                    origin: { x: 1 },
+                    colors: ['#fb7185', '#f43f5e', '#a855f7', '#eab308', '#ec4899']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        function generateParticles() {
+            if (particleInterval) clearInterval(particleInterval);
+            const container = document.getElementById('particles-container');
+            const emojis = ['✨', '💖', '🌹', '💞', '🎉'];
+
+            particleInterval = setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle text-xl md:text-3xl';
+                particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                particle.style.fontSize = (Math.random() * 15 + 15) + 'px';
+
+                container.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 12000);
+            }, 600);
+        }
+    </script>
+</body>
+</html>
